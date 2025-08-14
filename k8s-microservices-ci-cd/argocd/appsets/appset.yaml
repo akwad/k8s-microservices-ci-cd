@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: { name: microservices }
+spec:
+  generators:
+    - list:
+        elements:
+          - name: service1
+            repoPath: helm-charts/service1
+  template:
+    metadata: { name: '{{name}}', namespace: argocd }
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/Akwad/k8s-microservices-ci-cd.git
+        targetRevision: main
+        path: '{{repoPath}}'
+        helm:
+          values: |
+            image:
+              repository: ghcr.io/Akwad/{{name}}
+              tag: "{{`{{`}} sha {{`}}`}}"
+      destination: { server: https://kubernetes.default.svc, namespace: apps }
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }
+        syncOptions: ["CreateNamespace=true"]

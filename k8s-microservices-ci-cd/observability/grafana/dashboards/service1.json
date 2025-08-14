@@ -1,0 +1,23 @@
+{
+  "title": "Service1 Overview",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Request Latency (simulated)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Requests per second",
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total[5m]))"
+        }
+      ]
+    }
+  ]
+}

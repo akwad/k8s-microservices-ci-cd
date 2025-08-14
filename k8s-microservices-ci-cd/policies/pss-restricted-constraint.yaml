@@ -1,0 +1,6 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sPssRestricted
+metadata: { name: pss-restricted }
+spec:
+  match:
+    kinds: [ { apiGroups: [""], kinds: ["Pod"] } ]
